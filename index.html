@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HomeVibe - Cửa hàng đồ gia dụng cao cấp. Sản phẩm chất lượng cho ngôi nhà của bạn.">
+  <title>HomeVibe — Đồ Gia Dụng Cao Cấp</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#" class="logo" onclick="goHome()">🏠 Home<span>Vibe</span></a>
+      <div class="search-bar" id="searchBar">
+        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm..." autocomplete="off">
+        <button onclick="performSearch()" aria-label="Tìm kiếm">🔍</button>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="active" onclick="goHome()" data-nav="home">Trang chủ</a>
+        <a href="#" onclick="showAllProducts()" data-nav="products">Sản phẩm</a>
+        <a href="#" onclick="scrollToSection('categories')" data-nav="categories">Danh mục</a>
+        <a href="#" onclick="scrollToSection('newsletter')" data-nav="contact">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-btn" id="wishlistBtn" onclick="openWishlist()" title="Yêu thích">
+          ♡<span class="badge" id="wishlistBadge" style="display:none">0</span>
+        </button>
+        <button class="header-btn" id="cartBtn" onclick="openCart()" title="Giỏ hàng">
+          🛒<span class="badge" id="cartBadge" style="display:none">0</span>
+        </button>
+        <button class="header-btn" id="userBtn" onclick="handleUserClick()" title="Tài khoản">
+          👤
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" id="mobileSearchInput" placeholder="Tìm kiếm sản phẩm..." onkeyup="handleMobileSearch(event)">
+    </div>
+    <a href="#" onclick="goHome(); closeMobileMenu()">🏠 Trang chủ</a>
+    <a href="#" onclick="showAllProducts(); closeMobileMenu()">🛍️ Sản phẩm</a>
+    <a href="#" onclick="scrollToSection('categories'); closeMobileMenu()">📂 Danh mục</a>
+    <a href="#" onclick="scrollToSection('newsletter'); closeMobileMenu()">📧 Liên hệ</a>
+    <a href="#" onclick="handleUserClick(); closeMobileMenu()">👤 Tài khoản</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="heroSection">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">✨ Chào mừng đến HomeVibe</div>
+        <h1>Nâng Tầm <em>Không Gian Sống</em> Của Bạn</h1>
+        <p>Khám phá bộ sưu tập đồ gia dụng cao cấp, thiết kế hiện đại, chất lượng vượt trội. Biến ngôi nhà thành tổ ấm hoàn hảo.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-outline btn-lg" onclick="showAllProducts()">🛍️ Mua Sắm Ngay</button>
+          <button class="btn btn-secondary btn-lg" onclick="scrollToSection('categories')">📂 Xem Danh Mục</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">10K+</div><div class="label">Sản phẩm</div></div>
+          <div class="hero-stat"><div class="num">50K+</div><div class="label">Khách hàng</div></div>
+          <div class="hero-stat"><div class="num">4.9⭐</div><div class="label">Đánh giá</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card"><div class="emoji">🍳</div><div class="label">Nhà Bếp</div></div>
+        <div class="hero-card"><div class="emoji">🛋️</div><div class="label">Phòng Khách</div></div>
+        <div class="hero-card"><div class="emoji">🛏️</div><div class="label">Phòng Ngủ</div></div>
+        <div class="hero-card"><div class="emoji">🌿</div><div class="label">Trang Trí</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title">Danh Mục Sản Phẩm</h2>
+      <p class="section-subtitle">Khám phá đa dạng sản phẩm cho mọi không gian trong ngôi nhà</p>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" id="featuredSection">
+    <div class="container">
+      <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+      <p class="section-subtitle">Được yêu thích nhất bởi hàng ngàn khách hàng</p>
+      <div class="products-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- ALL PRODUCTS -->
+  <section class="section products-section" id="productsSection" style="display:none;">
+    <div class="container">
+      <h2 class="section-title">Tất Cả Sản Phẩm</h2>
+      <p class="section-subtitle">Tìm kiếm & lọc sản phẩm phù hợp với bạn</p>
+      <div class="products-layout">
+        <!-- Sidebar -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="filter-group">
+            <h3>📂 Danh mục</h3>
+            <div id="categoryFilters"></div>
+          </div>
+          <div class="filter-group">
+            <h3>💰 Khoảng giá</h3>
+            <div class="price-range-display">
+              <span id="priceMin">0₫</span><span id="priceMax">5.000.000₫</span>
+            </div>
+            <input type="range" class="price-slider" id="priceSlider" min="0" max="5000000" step="100000" value="5000000" oninput="handlePriceFilter(this.value)">
+          </div>
+          <div class="filter-group">
+            <h3>⭐ Đánh giá</h3>
+            <div id="ratingFilters"></div>
+          </div>
+          <div class="filter-btn-group">
+            <button class="btn btn-sm btn-outline-dark" onclick="resetFilters()">Xóa bộ lọc</button>
+          </div>
+        </aside>
+        <!-- Products -->
+        <div>
+          <div class="products-toolbar">
+            <button class="filter-toggle-btn" onclick="toggleMobileFilters()">🔍 Bộ lọc</button>
+            <span class="products-count" id="productsCount"></span>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <select class="sort-select" id="sortSelect" onchange="handleSort(this.value)">
+                <option value="popular">Phổ biến nhất</option>
+                <option value="newest">Mới nhất</option>
+                <option value="price-asc">Giá: Thấp → Cao</option>
+                <option value="price-desc">Giá: Cao → Thấp</option>
+                <option value="rating">Đánh giá cao</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="allProductsGrid"></div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="container">
+      <h2>Nhận Thông Tin Ưu Đãi</h2>
+      <p>Đăng ký để nhận thông tin khuyến mãi và sản phẩm mới nhất</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Nhập email của bạn..." required>
+        <button class="btn btn-secondary" type="submit">Đăng Ký</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>🏠 HomeVibe</h3>
+          <p>Cửa hàng đồ gia dụng cao cấp hàng đầu Việt Nam. Mang đến sản phẩm chất lượng cho ngôi nhà của bạn.</p>
+          <div class="footer-social">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="TikTok">🎵</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Danh Mục</h3>
+          <a href="#" onclick="filterByCategory('kitchen')">Nhà Bếp</a>
+          <a href="#" onclick="filterByCategory('cleaning')">Vệ Sinh</a>
+          <a href="#" onclick="filterByCategory('bathroom')">Phòng Tắm</a>
+          <a href="#" onclick="filterByCategory('living')">Phòng Khách</a>
+          <a href="#" onclick="filterByCategory('bedroom')">Phòng Ngủ</a>
+          <a href="#" onclick="filterByCategory('decoration')">Trang Trí</a>
+        </div>
+        <div class="footer-col">
+          <h3>Hỗ Trợ</h3>
+          <a href="#">Hướng dẫn mua hàng</a>
+          <a href="#">Chính sách đổi trả</a>
+          <a href="#">Phương thức thanh toán</a>
+          <a href="#">Vận chuyển & Giao hàng</a>
+          <a href="#">Câu hỏi thường gặp</a>
+        </div>
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <a href="#">📍 123 Nguyễn Huệ, Q.1, TP.HCM</a>
+          <a href="#">📞 1900 1234 56</a>
+          <a href="#">✉️ support@homevibe.vn</a>
+          <a href="#">🕐 8:00 - 21:00 hàng ngày</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 HomeVibe. Tất cả quyền được bảo lưu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>🛒 Giỏ Hàng (<span id="cartCount">0</span>)</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="coupon-input">
+        <input type="text" id="couponInput" placeholder="Mã giảm giá...">
+        <button class="btn btn-sm btn-outline-dark" onclick="applyCoupon()">Áp dụng</button>
+      </div>
+      <div class="cart-summary-row"><span>Tạm tính</span><span id="cartSubtotal">0₫</span></div>
+      <div class="cart-summary-row"><span>Giảm giá</span><span id="cartDiscount" style="color:var(--success)">0₫</span></div>
+      <div class="cart-total"><span>Tổng cộng</span><span id="cartTotal">0₫</span></div>
+      <button class="btn btn-primary btn-block btn-lg" onclick="openCheckout()">Tiến Hành Thanh Toán</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="authTitle">Đăng Nhập</h2>
+        <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs" id="authTabs">
+          <div class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</div>
+          <div class="auth-tab" onclick="switchAuthTab('register')">Đăng ký</div>
+        </div>
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="email@example.com" required>
+          </div>
+          <div class="form-group" style="position:relative">
+            <label>Mật khẩu</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="Nhập mật khẩu" required>
+          </div>
+          <div style="text-align:right;margin-bottom:16px;">
+            <span class="form-link" onclick="switchAuthTab('forgot')">Quên mật khẩu?</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Đăng Nhập</button>
+        </form>
+        <!-- Register Form -->
+        <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>Họ và tên</label>
+            <input type="text" class="form-input" id="regName" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="email@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại</label>
+            <input type="tel" class="form-input" id="regPhone" placeholder="0901234567" required>
+          </div>
+          <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" class="form-input" id="regPassword" placeholder="Tối thiểu 6 ký tự" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" class="form-input" id="regConfirmPassword" placeholder="Nhập lại mật khẩu" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Đăng Ký</button>
+        </form>
+        <!-- Forgot Password Form -->
+        <form id="forgotForm" style="display:none" onsubmit="handleForgotPassword(event)">
+          <p style="color:var(--text-secondary);margin-bottom:20px;font-size:0.9rem;">Nhập email đã đăng ký. Chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu.</p>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-input" id="forgotEmail" placeholder="email@example.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Gửi Yêu Cầu</button>
+          <div style="text-align:center;margin-top:16px;">
+            <span class="form-link" onclick="switchAuthTab('login')">← Quay lại Đăng nhập</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal product-detail-modal">
+      <div class="modal-header">
+        <h2>Chi Tiết Sản Phẩm</h2>
+        <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+      </div>
+      <div class="modal-body" id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal checkout-modal">
+      <div class="modal-header">
+        <h2>💳 Thanh Toán</h2>
+        <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <div class="modal-body" id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- USER ACCOUNT MODAL -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal user-modal">
+      <div class="modal-header">
+        <h2>👤 Tài Khoản</h2>
+        <button class="modal-close" onclick="closeModal('userModal')">✕</button>
+      </div>
+      <div class="modal-body" id="userContent"></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div class="modal-overlay" id="wishlistModal">
+    <div class="modal" style="max-width:700px">
+      <div class="modal-header">
+        <h2>❤️ Sản Phẩm Yêu Thích</h2>
+        <button class="modal-close" onclick="closeModal('wishlistModal')">✕</button>
+      </div>
+      <div class="modal-body" id="wishlistContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
