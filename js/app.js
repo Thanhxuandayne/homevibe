@@ -697,6 +697,238 @@ function handleNewsletter(e) { e.preventDefault(); showToast('Đăng ký nhận 
 // ===== UPDATE UI =====
 function updateUI() { updateCartUI(); updateWishlistUI(); }
 
+// ===== SUPPORT MODAL =====
+const supportContent = {
+  guide: `
+    <h3>📖 Hướng Dẫn Mua Hàng</h3>
+    <p>Mua sắm tại HomeVibe chỉ với 4 bước đơn giản:</p>
+    <div class="support-steps">
+      <div class="support-step"><div class="support-step-content"><strong>Tìm kiếm sản phẩm</strong><span>Duyệt danh mục hoặc sử dụng thanh tìm kiếm để tìm sản phẩm bạn cần. Bạn có thể lọc theo giá, danh mục và đánh giá.</span></div></div>
+      <div class="support-step"><div class="support-step-content"><strong>Thêm vào giỏ hàng</strong><span>Nhấn nút "🛒 Thêm vào giỏ" trên sản phẩm bạn muốn mua. Bạn có thể điều chỉnh số lượng trong giỏ hàng.</span></div></div>
+      <div class="support-step"><div class="support-step-content"><strong>Điền thông tin giao hàng</strong><span>Nhập họ tên, số điện thoại, email và địa chỉ giao hàng. Thêm ghi chú nếu cần.</span></div></div>
+      <div class="support-step"><div class="support-step-content"><strong>Chọn thanh toán & Đặt hàng</strong><span>Chọn phương thức thanh toán (COD, thẻ, chuyển khoản, ví điện tử) và nhấn "Đặt Hàng". Quét QR nếu chọn chuyển khoản.</span></div></div>
+    </div>
+    <div class="support-highlight">
+      <strong>💡 Mẹo:</strong> Nhập mã giảm giá <strong>HOMEVIBE10</strong> để được giảm 10% cho đơn hàng đầu tiên! Hoặc dùng mã <strong>GIAM50K</strong> để giảm trực tiếp 50.000₫.
+    </div>
+    <h4>📋 Theo dõi đơn hàng</h4>
+    <p>Sau khi đặt hàng, bạn có thể theo dõi trạng thái đơn hàng bằng cách:</p>
+    <ol>
+      <li>Nhấn vào biểu tượng 👤 trên thanh menu</li>
+      <li>Chọn tab <strong>"Đơn hàng"</strong></li>
+      <li>Xem trạng thái: Chờ xác nhận → Đã xác nhận → Đang vận chuyển → Đã giao</li>
+    </ol>
+    <div class="support-contact">
+      <h4>📞 Cần hỗ trợ thêm?</h4>
+      <p>Hotline: <strong>1900 1234 56</strong> (8:00 - 21:00 hàng ngày)</p>
+      <p>Email: <strong>support@homevibe.vn</strong></p>
+    </div>
+  `,
+  return: `
+    <h3>🔄 Chính Sách Đổi Trả</h3>
+    <p>HomeVibe cam kết mang đến trải nghiệm mua sắm tốt nhất. Nếu bạn không hài lòng, chúng tôi sẵn sàng hỗ trợ đổi trả.</p>
+    
+    <h4>⏰ Thời hạn đổi trả</h4>
+    <table class="support-table">
+      <thead><tr><th>Loại sản phẩm</th><th>Thời hạn đổi</th><th>Thời hạn trả</th></tr></thead>
+      <tbody>
+        <tr><td>Thiết bị điện tử</td><td>7 ngày</td><td>30 ngày</td></tr>
+        <tr><td>Đồ gia dụng thường</td><td>15 ngày</td><td>30 ngày</td></tr>
+        <tr><td>Nội thất, trang trí</td><td>7 ngày</td><td>15 ngày</td></tr>
+        <tr><td>Phụ kiện phòng tắm</td><td>7 ngày</td><td>15 ngày</td></tr>
+      </tbody>
+    </table>
+
+    <h4>✅ Điều kiện đổi trả</h4>
+    <ul>
+      <li>Sản phẩm còn <strong>nguyên tem, nhãn mác, bao bì</strong></li>
+      <li>Chưa qua sử dụng hoặc lỗi do nhà sản xuất</li>
+      <li>Có hóa đơn mua hàng hoặc mã đơn hàng</li>
+      <li>Sản phẩm không nằm trong danh mục <strong>không hỗ trợ đổi trả</strong></li>
+    </ul>
+
+    <h4>❌ Không áp dụng đổi trả</h4>
+    <ul>
+      <li>Sản phẩm đã qua sử dụng, bị hư hỏng do người dùng</li>
+      <li>Sản phẩm giảm giá trên 50%</li>
+      <li>Sản phẩm vệ sinh cá nhân (bàn chải, khăn tắm đã mở seal)</li>
+      <li>Quá thời hạn đổi trả quy định</li>
+    </ul>
+
+    <div class="support-highlight">
+      <strong>📌 Quy trình đổi trả:</strong> Liên hệ hotline <strong>1900 1234 56</strong> → Gửi sản phẩm về kho → Kiểm tra → Đổi/hoàn tiền trong 3-5 ngày làm việc.
+    </div>
+
+    <div class="support-warning">
+      <strong>⚠️ Lưu ý:</strong> Phí vận chuyển đổi trả sẽ do khách hàng chịu nếu sản phẩm không bị lỗi. Miễn phí nếu sản phẩm lỗi do nhà sản xuất.
+    </div>
+  `,
+  payment: `
+    <h3>💳 Phương Thức Thanh Toán</h3>
+    <p>HomeVibe hỗ trợ đa dạng phương thức thanh toán để bạn lựa chọn:</p>
+
+    <div class="support-info-cards">
+      <div class="support-info-card">
+        <span class="icon">💵</span>
+        <div class="title">Thanh toán khi nhận hàng (COD)</div>
+        <div class="desc">Trả tiền mặt khi nhận hàng tận nơi</div>
+      </div>
+      <div class="support-info-card">
+        <span class="icon">💳</span>
+        <div class="title">Thẻ tín dụng / Ghi nợ</div>
+        <div class="desc">Visa, MasterCard, JCB</div>
+      </div>
+      <div class="support-info-card">
+        <span class="icon">🏦</span>
+        <div class="title">Chuyển khoản ngân hàng</div>
+        <div class="desc">Quét mã QR để thanh toán</div>
+      </div>
+      <div class="support-info-card">
+        <span class="icon">📱</span>
+        <div class="title">Ví điện tử</div>
+        <div class="desc">MoMo, ZaloPay, VNPay</div>
+      </div>
+    </div>
+
+    <h4>🏦 Thông tin chuyển khoản</h4>
+    <table class="support-table">
+      <thead><tr><th>Thông tin</th><th>Chi tiết</th></tr></thead>
+      <tbody>
+        <tr><td>Ngân hàng</td><td><strong>Vietcombank</strong></td></tr>
+        <tr><td>Số tài khoản</td><td><strong>0123 4567 890</strong></td></tr>
+        <tr><td>Chủ tài khoản</td><td><strong>CÔNG TY TNHH HOMEVIBE</strong></td></tr>
+        <tr><td>Nội dung CK</td><td><strong>[Mã đơn hàng] - [Tên bạn]</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="support-highlight">
+      <strong>🔒 Bảo mật thanh toán:</strong> Tất cả giao dịch đều được mã hóa SSL 256-bit. Thông tin thẻ của bạn hoàn toàn an toàn và không được lưu trữ trên hệ thống.
+    </div>
+
+    <h4>🎫 Mã giảm giá hiện có</h4>
+    <table class="support-table">
+      <thead><tr><th>Mã</th><th>Ưu đãi</th><th>Điều kiện</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HOMEVIBE10</strong></td><td>Giảm 10%</td><td>Không giới hạn</td></tr>
+        <tr><td><strong>GIAM50K</strong></td><td>Giảm 50.000₫</td><td>Đơn từ 500.000₫</td></tr>
+        <tr><td><strong>WELCOME</strong></td><td>Giảm 15%</td><td>Khách hàng mới</td></tr>
+      </tbody>
+    </table>
+  `,
+  shipping: `
+    <h3>🚚 Vận Chuyển & Giao Hàng</h3>
+    <p>HomeVibe giao hàng trên toàn quốc với nhiều tùy chọn vận chuyển linh hoạt:</p>
+
+    <h4>📦 Phí vận chuyển</h4>
+    <table class="support-table">
+      <thead><tr><th>Khu vực</th><th>Phí ship</th><th>Thời gian</th></tr></thead>
+      <tbody>
+        <tr><td>Nội thành TP.HCM</td><td><strong>Miễn phí</strong></td><td>1-2 ngày</td></tr>
+        <tr><td>Nội thành Hà Nội</td><td><strong>Miễn phí</strong></td><td>2-3 ngày</td></tr>
+        <tr><td>Các tỉnh miền Nam</td><td>25.000₫</td><td>2-4 ngày</td></tr>
+        <tr><td>Các tỉnh miền Trung</td><td>35.000₫</td><td>3-5 ngày</td></tr>
+        <tr><td>Các tỉnh miền Bắc</td><td>30.000₫</td><td>3-5 ngày</td></tr>
+        <tr><td>Vùng sâu, vùng xa</td><td>45.000₫</td><td>5-7 ngày</td></tr>
+      </tbody>
+    </table>
+
+    <div class="support-highlight">
+      <strong>🎁 Miễn phí vận chuyển</strong> cho tất cả đơn hàng từ <strong>500.000₫</strong> trở lên, giao đến mọi tỉnh thành!
+    </div>
+
+    <h4>📋 Quy trình giao hàng</h4>
+    <div class="support-steps">
+      <div class="support-step"><div class="support-step-content"><strong>Xác nhận đơn hàng</strong><span>Trong vòng 30 phút sau khi đặt, bạn sẽ nhận SMS/email xác nhận.</span></div></div>
+      <div class="support-step"><div class="support-step-content"><strong>Đóng gói & Gửi hàng</strong><span>Sản phẩm được đóng gói cẩn thận trong 1-2 giờ và chuyển cho đơn vị vận chuyển.</span></div></div>
+      <div class="support-step"><div class="support-step-content"><strong>Vận chuyển</strong><span>Theo dõi đơn hàng qua mã vận đơn. Shipper sẽ gọi điện trước khi giao.</span></div></div>
+      <div class="support-step"><div class="support-step-content"><strong>Nhận hàng & Kiểm tra</strong><span>Kiểm tra sản phẩm trước khi nhận. Nếu có vấn đề, từ chối nhận và liên hệ ngay.</span></div></div>
+    </div>
+
+    <h4>📍 Đối tác vận chuyển</h4>
+    <div class="support-info-cards">
+      <div class="support-info-card"><span class="icon">🚛</span><div class="title">Giao Hàng Nhanh</div><div class="desc">GHN Express</div></div>
+      <div class="support-info-card"><span class="icon">📮</span><div class="title">Giao Hàng Tiết Kiệm</div><div class="desc">GHTK</div></div>
+      <div class="support-info-card"><span class="icon">🏍️</span><div class="title">Nội thành</div><div class="desc">Ahamove / Grab</div></div>
+    </div>
+
+    <div class="support-warning">
+      <strong>⚠️ Lưu ý:</strong> Thời gian giao hàng có thể kéo dài hơn vào các dịp lễ, Tết, hoặc khi có sự kiện bất khả kháng (thiên tai, dịch bệnh).
+    </div>
+  `,
+  faq: `
+    <h3>💬 Câu Hỏi Thường Gặp</h3>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Làm sao để tạo tài khoản trên HomeVibe?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Nhấn vào biểu tượng 👤 trên thanh menu → Chọn tab "Đăng ký" → Điền đầy đủ thông tin (họ tên, email, số điện thoại, mật khẩu) → Nhấn "Đăng Ký". Tài khoản sẽ được kích hoạt ngay lập tức.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Tôi quên mật khẩu, phải làm sao?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Nhấn vào 👤 → Chọn "Đăng nhập" → Nhấn "Quên mật khẩu?" → Nhập email đã đăng ký → Hệ thống sẽ gửi hướng dẫn đặt lại mật khẩu qua email.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Sản phẩm trên HomeVibe có phải hàng chính hãng không?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">100% sản phẩm trên HomeVibe là hàng chính hãng, có xuất xứ rõ ràng, đầy đủ giấy tờ. Chúng tôi cam kết hoàn tiền 200% nếu phát hiện hàng giả, hàng nhái.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Tôi có thể hủy đơn hàng sau khi đặt không?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Bạn có thể hủy đơn hàng <strong>miễn phí</strong> nếu đơn hàng chưa được xác nhận (trạng thái "Chờ xác nhận"). Nếu đơn đã xác nhận hoặc đang vận chuyển, vui lòng liên hệ hotline <strong>1900 1234 56</strong> để được hỗ trợ.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Mã giảm giá hoạt động như thế nào?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Khi vào giỏ hàng, nhập mã giảm giá vào ô "Mã giảm giá..." và nhấn "Áp dụng". Giá trị giảm sẽ được trừ trực tiếp vào tổng đơn hàng. Mỗi mã chỉ sử dụng được 1 lần cho mỗi đơn hàng.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>HomeVibe có giao hàng vào cuối tuần không?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Có! HomeVibe giao hàng <strong>7 ngày/tuần</strong>, kể cả thứ 7 và Chủ nhật. Đối với nội thành TP.HCM và Hà Nội, chúng tôi còn hỗ trợ giao hàng trong 2 giờ với phụ phí nhỏ.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Thanh toán bằng QR code như thế nào?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Khi thanh toán, chọn phương thức "Chuyển khoản ngân hàng" hoặc "Ví MoMo/ZaloPay" → Mã QR sẽ hiện ra → Mở app ngân hàng hoặc ví điện tử → Quét mã QR → Xác nhận thanh toán. Mã QR có hiệu lực trong 15 phút.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)"><span>Sản phẩm bảo hành như thế nào?</span><span class="arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Tất cả sản phẩm điện tử được bảo hành <strong>12-24 tháng</strong> tại trung tâm bảo hành chính hãng. Đồ gia dụng thường được bảo hành <strong>6-12 tháng</strong>. Thông tin bảo hành cụ thể ghi trên từng sản phẩm.</div></div>
+      </div>
+    </div>
+    <div class="support-contact">
+      <h4>🤝 Chưa tìm được câu trả lời?</h4>
+      <p>Hotline: <strong>1900 1234 56</strong></p>
+      <p>Email: <strong>support@homevibe.vn</strong></p>
+      <p>Chat trực tuyến: 8:00 - 21:00 hàng ngày</p>
+    </div>
+  `
+};
+
+function openSupport(tab = 'guide') {
+  document.getElementById('supportModal').classList.add('active');
+  switchSupportTab(tab);
+}
+
+function switchSupportTab(tab) {
+  document.querySelectorAll('.support-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === tab);
+  });
+  document.getElementById('supportContent').innerHTML = supportContent[tab] || '';
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+
+  // Close all others
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
 // ===== INIT =====
 function init() {
   renderCategories();

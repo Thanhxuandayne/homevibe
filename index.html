@@ -26,6 +26,7 @@
         <a href="#" onclick="showAllProducts()" data-nav="products">Sản phẩm</a>
         <a href="#" onclick="scrollToSection('categories')" data-nav="categories">Danh mục</a>
         <a href="#" onclick="scrollToSection('newsletter')" data-nav="contact">Liên hệ</a>
+        <a href="#" onclick="openSupport('guide')" data-nav="support">Hỗ trợ</a>
       </nav>
       <div class="header-actions">
         <button class="header-btn" id="wishlistBtn" onclick="openWishlist()" title="Yêu thích">
@@ -50,6 +51,7 @@
     <a href="#" onclick="showAllProducts(); closeMobileMenu()">🛍️ Sản phẩm</a>
     <a href="#" onclick="scrollToSection('categories'); closeMobileMenu()">📂 Danh mục</a>
     <a href="#" onclick="scrollToSection('newsletter'); closeMobileMenu()">📧 Liên hệ</a>
+    <a href="#" onclick="openSupport('guide'); closeMobileMenu()">❓ Hỗ trợ</a>
     <a href="#" onclick="handleUserClick(); closeMobileMenu()">👤 Tài khoản</a>
   </div>
 
@@ -183,11 +185,11 @@
         </div>
         <div class="footer-col">
           <h3>Hỗ Trợ</h3>
-          <a href="#">Hướng dẫn mua hàng</a>
-          <a href="#">Chính sách đổi trả</a>
-          <a href="#">Phương thức thanh toán</a>
-          <a href="#">Vận chuyển & Giao hàng</a>
-          <a href="#">Câu hỏi thường gặp</a>
+          <a href="#" onclick="openSupport('guide')">Hướng dẫn mua hàng</a>
+          <a href="#" onclick="openSupport('return')">Chính sách đổi trả</a>
+          <a href="#" onclick="openSupport('payment')">Phương thức thanh toán</a>
+          <a href="#" onclick="openSupport('shipping')">Vận chuyển & Giao hàng</a>
+          <a href="#" onclick="openSupport('faq')">Câu hỏi thường gặp</a>
         </div>
         <div class="footer-col">
           <h3>Liên Hệ</h3>
@@ -335,6 +337,26 @@
   </div>
 
   <!-- TOAST CONTAINER -->
+  <!-- SUPPORT MODAL -->
+  <div class="modal-overlay" id="supportModal">
+    <div class="modal support-modal">
+      <div class="modal-header">
+        <h2>❓ Trung Tâm Hỗ Trợ</h2>
+        <button class="modal-close" onclick="closeModal('supportModal')">✕</button>
+      </div>
+      <div class="modal-body" style="padding:0">
+        <div class="support-tabs" id="supportTabs">
+          <button class="support-tab active" onclick="switchSupportTab('guide')" data-tab="guide">📖 Hướng dẫn</button>
+          <button class="support-tab" onclick="switchSupportTab('return')" data-tab="return">🔄 Đổi trả</button>
+          <button class="support-tab" onclick="switchSupportTab('payment')" data-tab="payment">💳 Thanh toán</button>
+          <button class="support-tab" onclick="switchSupportTab('shipping')" data-tab="shipping">🚚 Vận chuyển</button>
+          <button class="support-tab" onclick="switchSupportTab('faq')" data-tab="faq">💬 FAQ</button>
+        </div>
+        <div class="support-content" id="supportContent"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- BACK TO TOP -->
